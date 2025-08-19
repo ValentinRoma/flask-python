@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% import 'macros.html' as macros %}
+{% import 'bootstrap/wtf.html' as wtf %}
+
+{% block title %}
+    {{ super() }}
+    Welcome to my Flask Project
+{% endblock %}
+
+{%block content%}
+
+
+    {% if username %}
+        <h1>Bienvenido {{username}}!</h1>
+    {% endif %}
+
+    {% if user_ip  %}
+        <h2>Hello, all okay? Tu addr ip is {{user_ip}}</h2>
+    {% else %}
+        <a href="{{url_for('index')}}">No se encontro la cookie.</a>
+
+    {% endif %}
+
+    <ul>
+        {% for item in items  %}
+            {{macros.render_items(item)}}
+        {% endfor %}
+    </ul>
+
+
+{%endblock%}

@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% import 'bootstrap/wtf.html' as wtf %}
+{% block title %}
+    {{super()}} Login Module
+
+{% endblock %}
+
+{% block content %}
+    <div class="conteiner dashboard">
+        
+        <p><b>La temperatura es:</b> {{temp}}°C</p>
+        <p><b>La humedad es:</b> {{hum}}%</p>
+
+<!-- 
+        <script>
+        async function actualizarDatos() {
+            try {
+                const resp = await fetch("/api/datos");
+                const data = await resp.json();
+                document.getElementById("temp").innerText = data.temp ?? "--";
+                document.getElementById("hum").innerText = data.hum ?? "--";
+            } catch (err) {
+                console.error("Error obteniendo datos:", err);
+            }
+        }
+
+        // Llamamos la función cada 2 segundos
+        setInterval(actualizarDatos, 2000);
+
+        // También la ejecutamos al cargar la página
+        actualizarDatos();
+    </script> -->
+</div>
+{% endblock %}
